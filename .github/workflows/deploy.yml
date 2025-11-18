@@ -1,0 +1,54 @@
+name: Build & Deploy bored-py
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    name: 🚀 Build & Deploy Python service
+    runs-on: [ self-hosted, Linux, X64 ]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v4
+        with:
+          python-version: 3.11
+
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          pip install --upgrade pip
+          pip install --no-cache-dir -r requirements.txt
+
+      - name: Build Docker image
+        run: |
+          docker build --file Dockerfile --tag bored-py:latest .
+
+      - name: Stop & remove old container
+        run: |
+          docker stop bored-py || true
+          docker rm   bored-py || true
+
+      - name: Ensure Docker network exists
+        run: docker network create kira-net || true
+
+      - name: Run new container
+        run: |
+          docker run -d \
+            --name bored-py \
+            --restart unless-stopped \
+            --network bored-net \
+            -p 8000:8000 \
+            bored-py:latest
+
+      - name: Restart dependent services
+        run: |
+          docker restart kira-order-api   || true
+          docker restart kira-people-api  || true
+          docker restart kira-product-api || true
+          docker restart kirapos-login    || true
