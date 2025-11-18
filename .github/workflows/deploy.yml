@@ -35,7 +35,7 @@ jobs:
           docker rm   bored-py || true
 
       - name: Ensure Docker network exists
-        run: docker network create kira-net || true
+        run: docker network create bored-net || true
 
       - name: Run new container
         run: |
@@ -45,10 +45,3 @@ jobs:
             --network bored-net \
             -p 8000:8000 \
             bored-py:latest
-
-      - name: Restart dependent services
-        run: |
-          docker restart kira-order-api   || true
-          docker restart kira-people-api  || true
-          docker restart kira-product-api || true
-          docker restart kirapos-login    || true
