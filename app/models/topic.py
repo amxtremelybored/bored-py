@@ -39,8 +39,17 @@ class Topic(Base):
         default=lambda: datetime.now(timezone.utc),
     )
 
+    # Existing relationship → TopicContent
     contents = relationship(
         "TopicContent",
+        back_populates="topic",
+        cascade="all, delete-orphan",
+        lazy="selectin",
+    )
+
+    # 🔹 NEW: reverse relationship → UserPreference.topic
+    user_preferences = relationship(
+        "UserPreference",
         back_populates="topic",
         cascade="all, delete-orphan",
         lazy="selectin",

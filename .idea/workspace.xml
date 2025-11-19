@@ -5,16 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="eeeceec5-b74e-4456-975a-a3c3170fc9e4" name="Changes" comment="push">
-      <change afterPath="$PROJECT_DIR$/app/api/routes_content_loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/models/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/models/topic.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/repositories/topic_repository.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/schemas/topic.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/services/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/services/content_loader_service.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.github/workflows/deploy.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/deploy.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/api/routes_user_preferences.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/models/user_preference.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/models/user_topic_preference.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/repositories/user_preference_repository.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/schemas/user_preference.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/routes_content_loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/routes_content_loader.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/topic.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/topic.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/user_profile.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/user_profile.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -88,7 +89,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1763481643920</updated>
-      <workItem from="1763481644912" duration="15502000" />
+      <workItem from="1763481644912" duration="22113000" />
     </task>
     <task id="LOCAL-00001" summary="push">
       <option name="closed" value="true" />

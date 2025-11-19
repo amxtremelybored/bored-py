@@ -24,6 +24,7 @@ def list_topics(db: Session = Depends(get_db)):
     return topics
 
 
+
 @router.get("/topics/{topic_name}", response_model=TopicWithContents)
 def get_topic(topic_name: str, db: Session = Depends(get_db)):
     repo = TopicRepository(db)
